@@ -49,7 +49,21 @@ class Producto extends Model
             return null;
         }
 
-        return asset('storage/' . ltrim($this->imagen_path, '/'));
+        $path = ltrim($this->imagen_path, '/');
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        $baseUrl = config('app.url');
+
+        if (! $baseUrl || str_contains($baseUrl, '127.0.0.1') || str_contains($baseUrl, 'localhost')) {
+            $baseUrl = app()->runningInConsole()
+                ? 'https://aca-inventario-api.onrender.com'
+                : request()->getSchemeAndHttpHost();
+        }
+
+        return rtrim($baseUrl, '/') . '/storage/' . $path;
     }
 
     public function categoria(): BelongsTo
