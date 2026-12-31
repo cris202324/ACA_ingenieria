@@ -1,0 +1,18 @@
+﻿# Laravel
+aca-inventario/backend/vendor/
+aca-inventario/vendor/
+aca-inventario/backend/.env
+aca-inventario/.env
+aca-inventario/storage/*.key
+aca-inventario/backend/storage/*.key
+
+# React / Vite
+aca-inventario/frontend/node_modules/
+aca-inventario/node_modules/
+aca-inventario/frontend/dist/
+aca-inventario/dist/
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
